@@ -1,0 +1,164 @@
+Update the existing Python Streamlit application to add intelligent drug and dosage recommendation along with robust input handling.
+
+The dataset and trained models already exist and should continue to be used.
+
+FEATURE 1: INDICATION-BASED DRUG FILTERING
+
+Create a mapping between indication and valid drugs:
+
+indication_drug_map = {
+"Pain": ["Codeine", "Tramadol"],
+"Cardiology": ["Clopidogrel", "Warfarin", "Simvastatin"],
+"Cancer": ["Fluorouracil", "Mercaptopurine"],
+"Psychiatry": ["Escitalopram", "Amitriptyline"]
+}
+
+Ensure that:
+
+Only drugs from the selected indication are considered for alternative suggestions
+The UI drug dropdown updates dynamically based on selected indication
+
+FEATURE 2: DRUG AND DOSAGE SUGGESTION SYSTEM
+
+Implement a function:
+
+suggest_alternatives(patient_dict)
+
+Function behavior:
+
+Read the patient's indication
+Get valid drugs from indication_drug_map
+For each valid drug:
+Replace the drug field in the patient data
+Run predict_patient()
+
+Compute a score:
+
+score = (0.7 * effectiveness) - (0.3 * toxicity)
+
+Estimate dosage using a separate function:
+
+estimate_dosage(patient_dict, drug, prediction)
+
+DOSAGE ESTIMATION LOGIC
+
+Create function:
+
+estimate_dosage(patient, drug, prediction)
+
+Use simple clinical heuristics based on:
+
+Age
+Weight
+eGFR
+Toxicity Risk
+
+Rules:
+
+Start with a base dose per drug (define a small dictionary of typical doses)
+Reduce dose if:
+age > 65
+eGFR < 60
+toxicity risk > 0.6
+Increase slightly if:
+effectiveness < 0.5 and toxicity is low
+
+Return:
+
+recommended dose (numeric or category like Low / Standard / High)
+explanation string (e.g., "Reduced due to kidney function and toxicity risk")
+
+Do NOT hardcode strict medical rules; keep it heuristic and explainable.
+
+ALTERNATIVE RANKING OUTPUT
+
+Sort all drugs by score (highest first)
+Return top 3 drugs with:
+drug name
+effectiveness
+toxicity
+score
+recommended dosage
+dosage explanation
+
+FEATURE 3: HANDLE MISSING INPUT VALUES
+
+The system must work even if some fields are missing.
+
+Implement preprocessing:
+
+For numerical fields:
+
+Fill missing values with dataset median
+
+For categorical fields:
+
+Fill missing values with "Unknown"
+
+Apply this preprocessing:
+
+During prediction (mandatory)
+Ensure consistency with training
+
+UPDATE predict_patient FUNCTION
+
+Before prediction:
+
+Convert input dictionary to DataFrame
+Apply preprocessing
+Handle missing values
+
+FRONTEND UPDATES (STREAMLIT)
+
+Modify input form:
+Allow optional inputs (do not require all fields)
+Empty fields should be treated as missing
+Add button:
+
+"Suggest Best Drug and Dosage"
+
+When clicked:
+
+Call suggest_alternatives(patient_dict)
+
+DISPLAY FORMAT
+
+For each suggested option, show:
+
+Drug Name
+Effectiveness Score
+Toxicity Risk
+Overall Score
+Recommended Dosage
+Dosage Explanation
+
+Highlight the best option clearly.
+
+OPTIONAL
+
+If no drugs are available:
+
+Display:
+
+"No valid alternatives available for this indication"
+
+CONSTRAINTS
+
+Do not retrain models unnecessarily
+Do not hardcode strict clinical rules
+Use existing predict_patient function
+Ensure no runtime errors
+Keep UI clean and professional
+
+FINAL EXPECTATION
+
+The updated application should:
+
+Allow incomplete patient inputs
+Handle missing values gracefully
+Restrict drug comparisons by indication
+Suggest best drug options
+Provide dosage recommendations based on patient factors
+Rank all options using model predictions
+
+Generate updated working code in Python.

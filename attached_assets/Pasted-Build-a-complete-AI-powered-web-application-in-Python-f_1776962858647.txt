@@ -1,0 +1,232 @@
+Build a complete AI-powered web application in Python for a Personalized Drug Recommendation System using Pharmacogenomics and Clinical Data.
+
+The dataset file **final_v5_pharmgkb_dataset.csv will be provided along with this prompt** and must be used for training.
+
+---
+
+PROJECT OBJECTIVE
+
+The system should predict:
+
+* Drug Recommendation (classification)
+* Toxicity Risk Score (regression)
+* Effectiveness Score (regression)
+
+based on:
+
+* genetic information (gene, phenotype)
+* clinical data (age, eGFR, ALT, comorbidities, etc.)
+* drug and indication
+
+---
+
+DATASET
+
+Load dataset from:
+
+"final_v5_pharmgkb_dataset.csv"
+
+Perform:
+
+* Drop columns: patient_id, evidence_source
+* Automatically detect categorical columns
+* Split into:
+
+X = features
+y_class = recommendation
+y_risk = toxicity_risk_score
+y_eff = effectiveness_score
+
+---
+
+MODEL REQUIREMENTS
+
+Use CatBoost:
+
+* CatBoostClassifier for recommendation
+* CatBoostRegressor for toxicity risk
+* CatBoostRegressor for effectiveness
+
+Requirements:
+
+* Automatically detect categorical features
+* Train all three models
+* Use train-test split (80/20)
+* Print evaluation metrics:
+
+Classification:
+
+* Accuracy
+* F1 Score
+
+Regression:
+
+* RMSE for toxicity risk
+* RMSE for effectiveness
+
+Save trained models using joblib.
+
+---
+
+PREDICTION FUNCTION
+
+Create a function:
+
+predict_patient(patient_dict)
+
+Return:
+
+{
+"Recommendation": string,
+"Toxicity Risk": float (0–1),
+"Effectiveness": float (0–1)
+}
+
+---
+
+MODEL VALIDATION
+
+Do not use any hardcoded rules or overrides.
+
+Validate the model using known pharmacogenomic benchmark cases.
+
+Test cases:
+
+1. Codeine + CYP2D6 Poor → low effectiveness, alternative drug
+2. Clopidogrel + CYP2C19 Poor → low effectiveness
+3. Fluorouracil + DPYD Deficient → high toxicity risk
+
+Validation logic:
+
+* effectiveness < 0.4 → low effectiveness
+* toxicity > 0.7 → high toxicity
+
+Implement a validation function that:
+
+* runs predictions on these cases
+* checks expected conditions
+* prints PASS or FAIL for each case
+* displays predicted values
+
+---
+
+FRONTEND (STREAMLIT)
+
+Build a clean, professional interface.
+
+Title:
+"AI-Powered Personalized Drug Recommendation System"
+
+---
+
+INPUT FORM
+
+Include the following fields:
+
+* Age (number)
+* Sex (dropdown)
+* Ethnicity (dropdown)
+* Drug (dropdown: Codeine, Clopidogrel, Warfarin, Fluorouracil, Escitalopram, etc.)
+* Indication (Pain, Cardiology, Cancer, Psychiatry)
+* Gene (dropdown)
+* Phenotype (dropdown)
+* eGFR (number)
+* ALT (number)
+* Weight (number)
+* Smoker (yes/no)
+* Comorbidity (dropdown)
+* Concurrent medications count (number)
+* Prior treatment failure (yes/no)
+
+---
+
+PREDICTION
+
+When the user clicks "Predict":
+
+* call predict_patient()
+* display results
+
+---
+
+OUTPUT DISPLAY
+
+Show:
+
+* Recommendation (highlighted)
+* Toxicity Risk (value + label)
+* Effectiveness (value)
+
+Risk labels:
+
+* 0–0.3 = Low
+* 0.3–0.6 = Moderate
+* 0.6–1 = High
+
+---
+
+VALIDATION PANEL
+
+Add a section:
+
+"Model Validation on Pharmacogenomic Benchmarks"
+
+Display:
+
+* each test case
+* PASS or FAIL
+* predicted outputs
+
+---
+
+DEPENDENCIES
+
+Install:
+
+pandas
+numpy
+scikit-learn
+catboost
+streamlit
+joblib
+
+---
+
+STRUCTURE
+
+Single file: app.py
+
+Sections:
+
+1. Imports
+2. Data loading
+3. Preprocessing
+4. Model training
+5. Evaluation
+6. Prediction function
+7. Validation system
+8. Streamlit UI
+
+---
+
+CONSTRAINTS
+
+* Do not hardcode pharmacogenomic rules
+* Do not include demo autofill
+* Model must generalize from data
+* Validation must be separate from prediction
+* Code must run in Replit without errors
+
+---
+
+FINAL EXPECTATION
+
+The application should:
+
+* train models on startup
+* evaluate performance
+* validate using benchmark pharmacogenomic cases
+* accept user input
+* generate predictions for unseen patients
+
+Generate complete working code in Python (app.py).
